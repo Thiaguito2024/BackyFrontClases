@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@latest/css/pico.classless.min.css" type="text/css">
+    <link rel="stylesheet" href="styles.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/index.html">Consultar todos</a></li>
+                <li><a href="/consultar.html">Consultar por ID</a></li>
+                <li><a href="/crear.html">Crear</a></li>
+                <li><a href="/modificar.html">Modificar</a></li>
+                <li><a href="/eliminar.html">Eliminar</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Listado de productos</h1>
+        <hr>
+
+        <section id="section-products"></section>
+
+    </main>
+</body>
+<script>
+    let sectionProductos = document.getElementById("section-products")
+    let url = "http://localhost:3500";
+
+    async function obtenerProductos() {
+        try {
+            let response = await fetch(`${url}/productos`)
+            let data = await response.json();
+            let productos = data.payload;
+            console.table(productos);
+            mostrarProductos(productos);
+        } catch (e) {
+            console.log(e)
+        }
+
+    }
+
+    function mostrarProductos(array) {
+        let htmlProductos = "";
+
+        array.forEach(producto => {
+            htmlProductos += `
+                <div class="card-producto">
+                    <img class="producto-img" src="${producto.image}" alt="${producto.name}">
+                    <h3>${producto.name}</h3>
+                    <p>Id: ${producto.id}</p>
+                    <p>$${producto.price}</p>
+                </div>
+            `;
+        });
+        sectionProductos.innerHTML = htmlProductos;
+    }
+    obtenerProductos();
+</script>
+
+</html>
